@@ -23,6 +23,17 @@ export function getSupabase(): SupabaseClient {
 
   cached = createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      // supabase-js hace sus peticiones con fetch(), y en Vercel Next.js
+      // intercepta ese fetch global y por defecto LO CACHEA (Data Cache).
+      // `dynamic = "force-dynamic"` en la pagina no alcanza a evitarlo de
+      // forma confiable ahi: vimos en produccion que borrar/publicar un
+      // cuestionario no se reflejaba porque la consulta seguia devolviendo
+      // la respuesta guardada de la primera vez. Forzamos no-store aqui,
+      // en el propio fetch, para que nunca se guarde pase lo que pase en
+      // la config de la pagina.
+      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+    },
   });
 
   return cached;
