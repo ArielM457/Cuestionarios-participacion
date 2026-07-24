@@ -115,6 +115,15 @@ las correctas: se califica el conjunto exacto, sin puntaje parcial. En la import
 solo: si una pregunta trae más de una respuesta correcta (`"correctas": ["A","C"]` en JSON o
 `"A,C"` en el CSV), queda como de varias respuestas.
 
+### Exportar resultados a CSV
+
+En el detalle de un cuestionario, arriba de los resultados, hay un botón **"Exportar CSV"** que
+descarga un archivo con una fila por alumna: nombre, email, cohorte, puntaje, porcentaje, fecha de
+entrega y una columna por cada pregunta con lo que respondió (marcando "(incorrecta)" cuando
+falló, o "Sin responder" si la dejó en blanco). Exporta la cohorte que estés viendo; si hay más de
+una, al lado aparece un link para exportar todas juntas. El archivo lleva BOM UTF-8 para que Excel
+en Windows muestre bien tildes y eñes.
+
 ### Alumnas
 
 1. Entran por el link o escaneando el QR.

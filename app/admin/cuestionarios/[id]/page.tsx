@@ -138,6 +138,26 @@ export default async function QuizDetailPage({
         </div>
       )}
 
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-bold">Resultados</h2>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={`/api/admin/quizzes/${quiz.id}/export?cohort=${encodeURIComponent(activeCohort)}`}
+            className="btn-secondary"
+          >
+            Exportar CSV ({activeCohort})
+          </a>
+          {cohortTabs.length > 1 && (
+            <a
+              href={`/api/admin/quizzes/${quiz.id}/export`}
+              className="text-sm font-semibold text-ink-500 underline hover:text-ink-900"
+            >
+              o exportar todas las cohortes
+            </a>
+          )}
+        </div>
+      </div>
+
       <QuizResults
         quizId={quiz.id}
         cohort={activeCohort}

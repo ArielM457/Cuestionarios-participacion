@@ -619,3 +619,93 @@ export async function getQuestionStats(
     };
   });
 }
+
+// =====================================================================
+// Exportar resultados a CSV
+// =====================================================================
+
+export type QuizExportData = {
+  quiz: { title: string; certification: string; session: string };
+  questions: { id: string; position: number; prompt: string }[];
+  rows: {
+    student_name: string;
+    student_email: string;
+    cohort: string;
+    score: number;
+    total: number;
+    submitted_at: string | null;
+    /** question_id -> texto listo para mostrar (opciones elegidas, con nota si esta mal) */
+    answers: Map<string, string>;
+  }[];
+};
+
+/** Junta todo lo necesario para el CSV de resultados en el menor numero de consultas. */
+export async function getQuizExportData(
+  quizId: string,
+  cohort?: string
+): Promise<QuizExportData | null> {
+  const db = getSupabase();
+
+  const { data: quiz } = await db
+    .from("quizzes")
+    .select("title, certification, session")
+    .eq("id", quizId)
+    .maybeSingle();
+  if (!quiz) return null;
+
+  const { data: questionRows } = await db
+    .from("questions")
+    .select("id, position, prompt")
+    .eq("quiz_id", quizId)
+    .order("position");
+  const questions = (questionRows ?? []) as { id: string; position: number; prompt: string }[];
+  const questionIds = questions.map((q) => q.id);
+
+  const optionRows = questionIds.length
+    ? (((await db.from("options").select("id, label").in("question_id", questionIds)).data ??
+        []) as { id: string; label: string }[])
+    : [];
+  const labelByOption = new Map(optionRows.map((o) => [o.id, o.label]));
+
+  const attempts = await listAttempts(quizId, cohort);
+  const attemptIds = attempts.map((a) => a.id);
+
+  const answerRows = attemptIds.length
+    ? (((
+        await db
+          .from("answers")
+          .select("attempt_id, question_id, option_ids, is_correct")
+          .in("attempt_id", attemptIds)
+      ).data ?? []) as (Pick<Answer, "question_id" | "is_correct"> & {
+        attempt_id: string;
+        option_ids: string[];
+      })[])
+    : [];
+
+  const answersByAttempt = new Map<string, Map<string, string>>();
+  for (const a of answerRows) {
+    const labels = (a.option_ids ?? [])
+      .map((id) => labelByOption.get(id))
+      .filter((label): label is string => !!label);
+
+    let text = labels.length ? labels.join(" / ") : "Sin responder";
+    if (labels.length && !a.is_correct) text += " (incorrecta)";
+
+    if (!answersByAttempt.has(a.attempt_id)) answersByAttempt.set(a.attempt_id, new Map());
+    answersByAttempt.get(a.attempt_id)!.set(a.question_id, text);
+  }
+
+  return {
+    quiz: quiz as { title: string; certification: string; session: string },
+    questions,
+    rows: attempts.map((a) => ({
+      student_name: a.student_name,
+      student_email: a.student_email,
+      cohort: a.cohort,
+      score: a.score ?? 0,
+      total: a.total ?? questions.length,
+      submitted_at: a.submitted_at,
+      answers: answersByAttempt.get(a.id) ?? new Map(),
+    })),
+  };
+}

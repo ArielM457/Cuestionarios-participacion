@@ -48,3 +48,13 @@ export function sameIdSet(a: string[], b: string[]): boolean {
   const set = new Set(a);
   return b.every((id) => set.has(id));
 }
+
+/** Nombre de archivo legible y seguro para descargar (mantiene acentos, quita caracteres invalidos). */
+export function safeFilename(name: string, extension: string): string {
+  const cleaned = name
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+  return `${cleaned || "archivo"}.${extension}`;
+}
