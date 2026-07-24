@@ -1,0 +1,5 @@
+certificacion,sesion,cohorte,titulo,tiempo_limite_minutos,pregunta,opcion_a,opcion_b,opcion_c,opcion_d,correcta,explicacion
+Fundamentos de JavaScript,Sesion 3,Cohorte 2,Arrays y metodos de iteracion,15,Que metodo agrega un elemento al final de un array?,push(),pop(),shift(),unshift(),A,"push() agrega al final y devuelve la nueva longitud. pop() quita del final."
+Fundamentos de JavaScript,Sesion 3,Cohorte 2,Arrays y metodos de iteracion,15,Que devuelve array.map()?,Un array nuevo con el resultado de la funcion,El mismo array modificado,Solo los que cumplen la condicion,Un unico valor acumulado,A,"map() siempre devuelve un array NUEVO del mismo largo."
+Fundamentos de JavaScript,Sesion 3,Cohorte 2,Arrays y metodos de iteracion,15,Cual es la diferencia entre == y ===?,=== compara valor y tipo,No hay diferencia,== es mas rapido,=== solo sirve con numeros,A,
+Fundamentos de JavaScript,Sesion 3,Cohorte 2,Arrays y metodos de iteracion,15,Cuales son valores falsy? (varias respuestas),0,""" "" (cadena vacia)",null,[] (array vacio),"A,B,C","Para marcar varias correctas separalas con coma dentro de comillas."

@@ -1,0 +1,43 @@
+{
+  "certificacion": "Fundamentos de JavaScript",
+  "sesion": "Sesion 3",
+  "cohorte": "Cohorte 2",
+  "titulo": "Arrays y metodos de iteracion",
+  "descripcion": "Repaso de lo que vimos en la sesion. Puedes intentarlo las veces que quieras.",
+  "tiempo_limite_minutos": 15,
+  "preguntas": [
+    {
+      "pregunta": "Que metodo agrega un elemento al final de un array?",
+      "opciones": ["push()", "pop()", "shift()", "unshift()"],
+      "correcta": "A",
+      "explicacion": "push() agrega al final y devuelve la nueva longitud. pop() quita del final, shift() quita del inicio y unshift() agrega al inicio."
+    },
+    {
+      "pregunta": "Que devuelve array.map()?",
+      "opciones": [
+        "Un array nuevo con el resultado de aplicar la funcion a cada elemento",
+        "El mismo array modificado",
+        "Solo los elementos que cumplen una condicion",
+        "Un unico valor acumulado"
+      ],
+      "correcta": "A",
+      "explicacion": "map() siempre devuelve un array NUEVO del mismo largo. Filtrar es filter() y acumular es reduce()."
+    },
+    {
+      "pregunta": "Cual es la diferencia entre == y === en JavaScript?",
+      "opciones": [
+        "=== compara valor y tipo; == solo compara valor y convierte tipos",
+        "No hay diferencia",
+        "== es mas rapido",
+        "=== solo funciona con numeros"
+      ],
+      "correcta": "A"
+    },
+    {
+      "pregunta": "Cuales de estos son valores 'falsy' en JavaScript? (varias respuestas)",
+      "opciones": ["0", "\"\" (cadena vacia)", "\"0\" (cadena con un cero)", "null", "[] (array vacio)"],
+      "correctas": ["A", "B", "D"],
+      "explicacion": "0, la cadena vacia y null son falsy. En cambio \"0\" y [] son truthy: cualquier cadena no vacia y cualquier objeto (incluido un array vacio) evaluan a true."
+    }
+  ]
+}

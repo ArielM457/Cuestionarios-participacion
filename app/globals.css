@@ -2,26 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Modo claro fijo a proposito: esto se proyecta en clase y se responde desde
+   celulares prestados, no queremos sorpresas de tema oscuro. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --brand: #ffe000;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-white text-ink-900 antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-200 bg-white shadow-card;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-800;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-300 bg-white px-3.5 py-2.5 text-ink-900
+           placeholder:text-ink-400 outline-none transition
+           focus:border-ink-900 focus:ring-4 focus:ring-brand-200
+           disabled:bg-ink-50 disabled:text-ink-400;
+  }
+
+  /* Botones tipo pildora, como los de la web de Laboratoria */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm
+           font-bold transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  /* Accion principal: negro sobre blanco */
+  .btn-primary {
+    @apply btn bg-ink-900 text-white hover:bg-ink-700 active:bg-ink-800;
+  }
+
+  /* Accion destacada: amarillo con texto negro */
+  .btn-accent {
+    @apply btn bg-brand-400 text-ink-900 hover:bg-brand-300 active:bg-brand-500;
+  }
+
+  /* Secundaria: pildora con borde negro, como "Activa tu carrera" */
+  .btn-secondary {
+    @apply btn border-2 border-ink-900 bg-white text-ink-900 hover:bg-brand-100;
+  }
+
+  .btn-ghost {
+    @apply btn font-semibold text-ink-600 hover:bg-ink-100;
+  }
+
+  .btn-danger {
+    @apply btn border-2 border-danger-200 bg-white text-danger-700 hover:bg-danger-50;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* Texto pequeno en mayusculas que encabeza una seccion */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-ink-500;
+  }
+
+  /* Resaltado amarillo detras de una palabra, al estilo de su banner */
+  .highlight {
+    @apply bg-brand-400 px-1.5 text-ink-900;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 }
