@@ -4,53 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { QuizDraft } from "@/lib/types";
 import { errorMessage } from "@/lib/errors";
+import {
+  emptyQuestion,
+  type DraftOption,
+  type DraftQuestion,
+  type QuizFormInitial,
+} from "@/lib/quiz-form";
 
-type DraftOption = { label: string; is_correct: boolean };
-type DraftQuestion = {
-  prompt: string;
-  explanation: string;
-  is_multiple: boolean;
-  options: DraftOption[];
-};
-
-function emptyQuestion(): DraftQuestion {
-  return {
-    prompt: "",
-    explanation: "",
-    is_multiple: false,
-    options: [
-      { label: "", is_correct: true },
-      { label: "", is_correct: false },
-      { label: "", is_correct: false },
-      { label: "", is_correct: false },
-    ],
-  };
-}
-
-export type QuizFormInitial = {
-  id?: string;
-  title: string;
-  certification: string;
-  session: string;
-  cohort: string;
-  description: string;
-  time_limit_minutes: string;
-  is_published: boolean;
-  questions: DraftQuestion[];
-};
-
-export function blankForm(defaultCohort: string): QuizFormInitial {
-  return {
-    title: "",
-    certification: "",
-    session: "",
-    cohort: defaultCohort,
-    description: "",
-    time_limit_minutes: "",
-    is_published: true,
-    questions: [emptyQuestion()],
-  };
-}
+export type { QuizFormInitial } from "@/lib/quiz-form";
 
 export default function QuizForm({ initial }: { initial: QuizFormInitial }) {
   const router = useRouter();

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import QuizForm, { blankForm } from "@/components/QuizForm";
+import QuizForm from "@/components/QuizForm";
+import { blankForm } from "@/lib/quiz-form";
 import { DEFAULT_COHORT } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
